@@ -1,0 +1,505 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+:root {
+    --cream: #f7f2e9;
+    --sand: #e9dcc9;
+    --beige: #d4bea2;
+    --brown: #6e5541;
+    --dark: #49382d;
+    --muted: #927d69;
+    --white: #fffdf9;
+    --line: #e8ddcf;
+    --sage: #9b9e83
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.6
+}
+
+.hero {
+    min-height: 390px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 48px 20px 30px;
+    background: radial-gradient(circle at 15% 20%, #f8eee0 0 8%, transparent 8.5%), linear-gradient(135deg, #e8d9c4, #f3eadd 55%, #e6d4bd)
+}
+
+.hero:before,
+.hero:after {
+    content: "";
+    position: absolute;
+    border: 1px solid #fff8;
+    border-radius: 50%;
+    width: 340px;
+    height: 340px;
+    top: -190px;
+    left: -100px
+}
+
+.hero:after {
+    width: 430px;
+    height: 430px;
+    top: auto;
+    left: auto;
+    right: -180px;
+    bottom: -280px
+}
+
+.hero-content,
+.hero-bottom {
+    position: relative;
+    z-index: 1
+}
+
+.eyebrow,
+.section-kicker {
+    font-size: .68rem;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    color: var(--muted)
+}
+
+.family-photo {
+    display: block;
+    width: min(440px, 88%);
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    object-position: center 100%;
+    margin: 0 auto 22px;
+    border: 3px solid #fff9;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px #6e554126
+}
+
+.lion {
+    font-size: 3.3rem;
+    margin: 12px 0 0;
+    filter: drop-shadow(0 5px 3px #8c6b4530)
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 600
+}
+
+h1 {
+    font-size: clamp(2.5rem, 7vw, 4.4rem);
+    line-height: 1.12;
+    margin: 5px 0 12px;
+    color: #594432
+}
+
+h1 em {
+    font-weight: 600;
+    color: #9b7958
+}
+
+.subtitle {
+    color: #765f4a;
+    font-size: 1rem
+}
+
+.hero-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px
+}
+
+.hero-tags span {
+    background: #fff9;
+    padding: 7px 14px;
+    border: 1px solid #fff9;
+    border-radius: 30px;
+    font-size: .78rem;
+    color: #765f4a
+}
+
+.hero-bottom {
+    margin-top: 34px;
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+    color: #806b55
+}
+
+.hero-decoration {
+    position: absolute;
+    color: #fff9;
+    font-size: 2rem
+}
+
+.deco-one {
+    top: 70px;
+    left: 12%
+}
+
+.deco-two {
+    right: 13%;
+    top: 105px;
+    font-size: 3rem
+}
+
+.container {
+    width: min(920px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 35px 0 25px
+}
+
+.progress-card,
+.category-card,
+.later-card,
+.notes-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #5b41200a
+}
+
+.progress-card {
+    padding: 25px 28px;
+    margin-bottom: 48px
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px
+}
+
+.progress-top h2,
+.intro-row h2,
+.later-card h2,
+.notes-card h2 {
+    font-size: 1.45rem;
+    margin-top: 4px
+}
+
+.progress-number {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2
+}
+
+.progress-number strong {
+    font-size: 1.8rem;
+    color: #967653
+}
+
+.progress-number span {
+    font-size: .7rem;
+    color: var(--muted)
+}
+
+.progress-track {
+    height: 10px;
+    background: #eee6db;
+    border-radius: 30px;
+    overflow: hidden;
+    margin: 20px 0 10px
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #b9a184, #8e795f);
+    border-radius: 30px;
+    transition: width .35s ease
+}
+
+.progress-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: .75rem
+}
+
+.intro-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding: 0 5px
+}
+
+.intro-row p,
+.later-card>div>p {
+    font-size: .87rem;
+    color: var(--muted);
+    max-width: 610px;
+    margin-top: 5px
+}
+
+.tiny-bear {
+    font-size: 2.8rem;
+    opacity: .9;
+    margin-right: 12px
+}
+
+.categories {
+    display: grid;
+    gap: 17px
+}
+
+.category-card {
+    overflow: hidden
+}
+
+.category-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 21px;
+    background: #f8f3eb;
+    border-bottom: 1px solid var(--line)
+}
+
+.category-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #eee3d4;
+    border-radius: 14px;
+    font-size: 1.35rem;
+    flex-shrink: 0
+}
+
+.category-heading {
+    flex: 1
+}
+
+.category-heading h3 {
+    font-size: 1.15rem
+}
+
+.category-heading p {
+    font-size: .72rem;
+    color: var(--muted)
+}
+
+.category-count {
+    font-size: .72rem;
+    color: var(--muted);
+    white-space: nowrap
+}
+
+.item-list {
+    padding: 7px 21px 13px
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0eae1;
+    cursor: pointer;
+    font-size: .88rem;
+    color: #65513f
+}
+
+.check-item:last-child {
+    border-bottom: 0
+}
+
+.check-item input {
+    appearance: none;
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid #c8b69f;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    position: relative;
+    background: #fff
+}
+
+.check-item input:checked {
+    background: #9a8469;
+    border-color: #9a8469
+}
+
+.check-item input:checked:after {
+    content: "✓";
+    position: absolute;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    left: 3px;
+    top: -1px
+}
+
+.check-item.done span {
+    text-decoration: line-through;
+    color: #ad9f8f
+}
+
+.later-card {
+    margin-top: 45px;
+    padding: 25px 27px;
+    background: #f1e9dd;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 5px 15px
+}
+
+.later-icon {
+    font-size: 2rem;
+    grid-row: span 2
+}
+
+.later-list {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px
+}
+
+.later-list span {
+    font-size: .78rem;
+    color: #725e49;
+    background: #fff9;
+    border: 1px solid #e6d9c8;
+    border-radius: 30px;
+    padding: 6px 11px
+}
+
+.notes-card {
+    margin-top: 22px;
+    padding: 26px 27px
+}
+
+.notes-card h2 {
+    margin-bottom: 19px
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+.note {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    background: #faf6ef;
+    border-radius: 13px
+}
+
+.note>span {
+    font-size: 1.35rem
+}
+
+.note h3 {
+    font-size: 1rem;
+    margin-bottom: 3px
+}
+
+.note p {
+    font-size: .78rem;
+    color: #806e5c;
+    line-height: 1.55
+}
+
+footer {
+    text-align: center;
+    padding: 42px 10px 20px;
+    color: #8d765c
+}
+
+footer div {
+    font-size: 2rem
+}
+
+footer p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    color: #6e5541
+}
+
+footer span {
+    font-size: .75rem
+}
+
+@media(max-width:600px) {
+    .family-photo {
+        width: min(340px, 94%);
+        border-width: 5px;
+        border-radius: 17px;
+        margin-bottom: 18px
+    }
+
+    .hero {
+        min-height: 350px;
+        padding-top: 28px
+    }
+
+    .container {
+        width: min(100% - 22px, 920px);
+        padding-top: 22px
+    }
+
+    .progress-card {
+        padding: 20px;
+        margin-bottom: 35px
+    }
+
+    .progress-bottom {
+        font-size: .67rem
+    }
+
+    .intro-row h2 {
+        font-size: 1.25rem
+    }
+
+    .intro-row p {
+        font-size: .8rem
+    }
+
+    .tiny-bear {
+        font-size: 2.2rem;
+        margin: 0
+    }
+
+    .category-head {
+        padding: 14px
+    }
+
+    .item-list {
+        padding: 5px 15px 10px
+    }
+
+    .category-count {
+        font-size: .65rem
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr
+    }
+
+    .later-card {
+        padding: 20px;
+        grid-template-columns: 36px 1fr
+    }
+
+    .notes-card {
+        padding: 22px 18px
+    }
+}
