@@ -137,7 +137,7 @@ function renderChecklist() {
 }
 
 function applyRemoteCheck(itemId, checked) {
-  if (!/^\\d+-\\d+$/.test(itemId)) return;
+  if (!/^\d+-\d+$/.test(itemId)) return;
   const [sectionIndex, itemIndex] = itemId.split("-").map(Number);
   if (!sections[sectionIndex] || !sections[sectionIndex].items[itemIndex]) return;
 
